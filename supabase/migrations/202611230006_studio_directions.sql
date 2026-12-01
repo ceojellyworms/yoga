@@ -3,8 +3,8 @@ alter table public.studios
   check (direction_mode in ('yoga', 'dance', 'both'));
 
 create or replace view public.public_studios as
-select id, slug, name, headline, about_text, direction_mode,
-       trial_enabled, show_prices, created_at
+select id, slug, name, headline, about_text, trial_enabled,
+       show_prices, created_at, direction_mode
 from public.studios;
 
 grant select on public.public_studios to anon, authenticated;

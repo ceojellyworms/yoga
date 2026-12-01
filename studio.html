@@ -6,25 +6,19 @@
     <meta name="theme-color" content="#e0f7fa" />
     <meta name="description" content="Йога и танцы в Flow Studio. Выберите занятие и запишитесь онлайн." />
     <title>Flow Studio</title>
-    <link rel="preload" as="image" href="/assets/buddha-poster.webp" fetchpriority="high" />
-    <link rel="preload" as="image" href="/assets/barn-poster.webp" fetchpriority="high" />
-    <link rel="preload" as="fetch" href="/assets/girl_yoga.glb" type="model/gltf-binary" crossorigin />
-    <link rel="preload" as="fetch" href="/assets/blue_dress_modern_dancer.glb" type="model/gltf-binary" crossorigin />
+    <link rel="preload" as="fetch" href="/assets/virtual_fantasy_yoga_barn.glb" type="model/gltf-binary" crossorigin />
+    <link rel="preload" as="fetch" href="/assets/yoga_-_buddha.glb" type="model/gltf-binary" crossorigin />
     <link rel="preconnect" href="https://ajax.googleapis.com" crossorigin />
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:wght@400;600&family=Mulish:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <link rel="preconnect" href="https://llatgmpjzcotecfsgodm.supabase.co" crossorigin />
     <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
-    <script defer src="/vendor/liquid-glass/container.js"></script>
-    <script defer src="/vendor/liquid-glass/button.js"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <link rel="stylesheet" href="/styles.css" />
   </head>
   <body class="public-page">
-    <svg class="glass-filters" aria-hidden="true" focusable="false"><filter id="liquid-refraction" x="-15%" y="-25%" width="130%" height="150%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.018 0.032" numOctaves="2" seed="8" result="noise"/><feGaussianBlur in="noise" stdDeviation="1.5" result="softNoise"/><feDisplacementMap in="SourceGraphic" in2="softNoise" scale="13" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
     <div id="toast-region" class="toast-region" aria-live="polite"></div>
     <header class="site-header">
       <a class="brand" href="/flow-studio" aria-label="Flow Studio">FLOW <span>STUDIO</span></a>
@@ -36,18 +30,18 @@
       <nav id="main-nav" class="main-nav" aria-label="Главная навигация">
         <a href="#directions">Направления</a>
         <a href="#schedule">Расписание</a>
-        <a href="#about">Атмосфера</a>
+        <a href="#directions">Студия</a>
       </nav>
       <a class="account-link liquid-control" href="/admin">Личный кабинет</a>
     </header>
 
-    <model-viewer class="page-scene" id="scroll-scene" src="/assets/virtual_fantasy_yoga_barn.glb" poster="/assets/barn-poster.webp" alt="" aria-hidden="true" loading="eager" disable-zoom interaction-prompt="none" camera-orbit="-25deg 58deg 105%" field-of-view="28deg" orientation="0deg 0deg 0deg" shadow-intensity="1" shadow-softness="1" exposure="1.2" tone-mapping="neutral"></model-viewer>
+    <model-viewer class="page-scene" id="scroll-scene" src="/assets/virtual_fantasy_yoga_barn.glb" alt="" aria-hidden="true" loading="eager" disable-zoom interaction-prompt="none" camera-orbit="-25deg 58deg 105%" field-of-view="28deg" orientation="0deg 0deg 0deg" shadow-intensity="1" shadow-softness="1" exposure="1.2" tone-mapping="neutral"></model-viewer>
 
     <main>
       <section class="hero">
         <div class="hero-copy">
           <p id="hero-eyebrow" class="eyebrow">Йога и танцы</p>
-          <h1>Найди гармонию в движении</h1>
+          <h1>Гармония в движении</h1>
           <p>Тёплое пространство для тела и ума. Начни с занятия, которое чувствуешь своим.</p>
           <button id="trial-button" class="primary-button liquid-control">Записаться на пробное</button>
         </div>
@@ -55,12 +49,8 @@
           class="hero-model"
           id="hero-buddha"
           src="/assets/yoga_-_buddha.glb"
-          poster="/assets/buddha-poster.webp"
           alt="Статуя Будды в позе лотоса"
           loading="eager"
-          auto-rotate
-          rotation-per-second="1.5deg"
-          camera-controls
           disable-zoom
           interaction-prompt="none"
           shadow-intensity="1"
@@ -78,14 +68,9 @@
         <div class="direction-grid">
           <article class="direction-card reveal" data-direction="yoga">
             <model-viewer
-              src="/assets/girl_yoga.glb"
-              poster="/assets/yoga-card-poster.webp"
+              src="/assets/yoga_-_buddha.glb"
               alt="Йога"
               loading="lazy"
-              auto-rotate
-              autoplay
-              rotation-per-second="2deg"
-              camera-controls
               disable-zoom
               camera-orbit="0deg 68deg 105%"
               field-of-view="26deg"
@@ -101,14 +86,9 @@
           </article>
           <article class="direction-card reveal" data-direction="dance">
             <model-viewer
-              src="/assets/blue_dress_modern_dancer.glb"
-              poster="/assets/dance-card-poster.webp"
+              src="/assets/girl_yoga.glb"
               alt="Танцы"
               loading="lazy"
-              auto-rotate
-              autoplay
-              rotation-per-second="2deg"
-              camera-controls
               disable-zoom
               camera-orbit="0deg 68deg 105%"
               field-of-view="26deg"
@@ -138,13 +118,6 @@
         </div>
       </section>
 
-      <section id="about" class="section atmosphere">
-        <model-viewer class="atmosphere-scene" id="atmosphere-scene" src="/assets/virtual_fantasy_yoga_barn.glb" poster="/assets/barn-poster.webp" alt="Йога-пространство среди деревьев" camera-orbit="-25deg 58deg 105%" field-of-view="32deg" disable-zoom interaction-prompt="none" loading="lazy" orientation="0deg 0deg 0deg" shadow-intensity="1" shadow-softness="1" exposure="1.1"></model-viewer>
-        <div class="section-heading reveal">
-          <p class="eyebrow">О студии</p>
-          <h2>Пространство для вдохновения</h2>
-        </div>
-      </section>
     </main>
 
     <dialog id="booking-dialog" class="booking-dialog">

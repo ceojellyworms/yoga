@@ -1142,3 +1142,194 @@ textarea:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   .public-page .page-scene { opacity: .14; }
 }
+
+/* Flow Studio public page: garden light, sculptural models and optical glass. */
+.public-page {
+  --ink: #193e3a;
+  --muted: #58716c;
+  --mint: #d3ebe1;
+  --cyan: #8dbfaf;
+  --line: rgba(255,255,255,.68);
+  position: relative;
+  isolation: isolate;
+  color: var(--ink);
+  font-family: "DM Sans", sans-serif;
+  background-color: #e9f2ec;
+  background-image: linear-gradient(180deg, rgba(226,241,233,.62), rgba(235,243,235,.82) 48%, rgba(234,242,235,.94)), url("/assets/barn-poster.webp");
+  background-position: center top;
+  background-size: cover;
+  background-attachment: fixed;
+}
+.public-page .site-header {
+  height: 76px;
+  padding-inline: max(28px, calc((100vw - 1280px) / 2));
+  border-bottom-color: rgba(255,255,255,.48);
+  background: rgba(229,241,233,.56);
+  -webkit-backdrop-filter: blur(26px) saturate(155%);
+  backdrop-filter: blur(26px) saturate(155%);
+}
+.public-page .brand { font-size: 15px; letter-spacing: .08em; }
+.public-page .brand span { color: #5a9079; }
+.public-page .main-nav { gap: clamp(20px, 3vw, 42px); }
+.public-page .main-nav a,
+.public-page .account-link { color: #34574c; font-size: 13px; }
+.public-page .main-nav a { transition: color .2s ease; }
+.public-page .main-nav a:hover { color: #739c83; }
+.public-page .page-scene {
+  z-index: 0;
+  opacity: .22;
+  filter: saturate(.72) brightness(1.12);
+  mix-blend-mode: multiply;
+}
+.public-page main { position: relative; z-index: 1; }
+.public-page .hero {
+  min-height: min(790px, calc(100svh - 76px));
+  width: min(100%, 1440px);
+  margin-inline: auto;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  padding: clamp(40px, 6vw, 84px) clamp(28px, 7vw, 100px);
+  background: transparent;
+}
+.public-page .hero-copy { max-width: 580px; padding-block: 36px; }
+.public-page .eyebrow {
+  color: #648c79;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .025em;
+  text-transform: none;
+}
+.public-page .hero h1,
+.public-page .section-heading h2,
+.public-page .card-copy h3 {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 500;
+  letter-spacing: -.025em;
+}
+.public-page .hero h1 { max-width: 620px; font-size: clamp(64px, 7.3vw, 104px); line-height: .9; }
+.public-page .hero-copy > p:not(.eyebrow) {
+  max-width: 420px;
+  color: #4f6961;
+  font-size: clamp(16px, 1.25vw, 18px);
+  line-height: 1.65;
+}
+.public-page .hero-model {
+  right: 2%;
+  bottom: -3%;
+  width: min(56%, 700px);
+  height: 98%;
+  filter: drop-shadow(0 26px 28px rgba(49,72,54,.16));
+}
+.public-page .section {
+  padding: clamp(72px, 8vw, 112px) clamp(28px, 7vw, 100px);
+}
+.public-page .section-heading { margin-bottom: 32px; }
+.public-page .section-heading h2 { font-size: clamp(48px, 6vw, 76px); line-height: .95; }
+.public-page .direction-grid { gap: clamp(16px, 2vw, 28px); }
+.public-page .direction-card {
+  display: grid;
+  grid-template-rows: minmax(280px, 350px) auto;
+  border: 1px solid rgba(255,255,255,.76);
+  border-radius: 30px;
+  background: rgba(232,244,237,.38);
+  box-shadow: 0 24px 70px rgba(36,68,51,.1), inset 0 1px 0 rgba(255,255,255,.9);
+  -webkit-backdrop-filter: blur(24px) saturate(155%);
+  backdrop-filter: blur(24px) saturate(155%);
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+.public-page .direction-card:hover { transform: translateY(-4px); box-shadow: 0 30px 76px rgba(36,68,51,.14), inset 0 1px 0 #fff; }
+.public-page .direction-card model-viewer {
+  height: 100%;
+  min-height: 0;
+  background: transparent;
+  --poster-color: transparent;
+}
+.public-page .card-copy {
+  padding: 22px 26px 26px;
+  border-top: 1px solid rgba(255,255,255,.68);
+  background: rgba(246,250,246,.54);
+}
+.public-page .card-copy h3 { margin: 0 0 4px; font-size: 36px; }
+.public-page .card-copy p { min-height: 0; margin: 4px 0 18px; color: var(--muted); line-height: 1.55; }
+.public-page .liquid-control,
+.public-page .day-tab,
+.public-page .schedule-card,
+.public-page .booking-dialog {
+  border-color: rgba(255,255,255,.84);
+  background: linear-gradient(145deg, rgba(255,255,255,.72), rgba(211,233,220,.42));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.96), inset 0 -1px 0 rgba(72,113,88,.12), 0 8px 26px rgba(35,65,48,.1);
+  -webkit-backdrop-filter: blur(22px) saturate(165%);
+  backdrop-filter: blur(22px) saturate(165%);
+}
+.public-page .liquid-control::before {
+  z-index: 0;
+  top: 1px;
+  left: 4%;
+  width: 92%;
+  height: 48%;
+  border: 0;
+  border-radius: inherit;
+  background: radial-gradient(85% 130% at 18% 0%, rgba(255,255,255,.28), transparent 88%);
+}
+.public-page .liquid-control::after { display: none; }
+.public-page .primary-button.liquid-control {
+  color: #fff;
+  border-color: rgba(255,255,255,.62);
+  background: linear-gradient(135deg, #5c9078, #739d84);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.46), 0 12px 26px rgba(59,103,78,.2);
+}
+.public-page .day-tabs { gap: 8px; }
+.public-page .day-tab { color: #34574c; }
+.public-page .day-tab.active {
+  border-color: rgba(255,255,255,.92);
+  color: #fff;
+  background: rgba(87,137,111,.86);
+}
+.public-page .schedule-list { gap: 16px; }
+.public-page .schedule-card,
+.public-page .schedule-skeleton { border-radius: 22px; background-color: rgba(242,248,243,.58); }
+.public-page .schedule-time { color: #557f69; }
+.public-page .schedule-card p { color: var(--muted); }
+.public-page .booking-dialog { background: rgba(238,247,240,.9); }
+.public-page .booking-dialog::backdrop { background: rgba(30,52,40,.28); }
+.public-page .booking-dialog input { background: rgba(255,255,255,.74); }
+.public-page .account-link { border-color: rgba(255,255,255,.84); }
+.public-page .menu-toggle.liquid-control { display: none; }
+.public-page .glass-filters { display: none; }
+.public-page .atmosphere,
+.public-page .atmosphere-scene { display: none; }
+html.glass-fallback .public-page .liquid-control,
+html.glass-fallback .public-page .direction-card,
+html.glass-fallback .public-page .schedule-card { background-color: rgba(239,247,241,.94); }
+@media (max-width: 760px) {
+  .public-page .site-header { padding-inline: 20px; }
+  .public-page .main-nav { gap: 16px; }
+  .public-page .main-nav a { font-size: 12px; }
+  .public-page .hero { min-height: max(680px, calc(100svh - 76px)); grid-template-columns: 1fr; align-items: start; padding: 58px 28px 20px; }
+  .public-page .hero-copy { width: min(100%, 540px); padding: 0; }
+  .public-page .hero h1 { max-width: 500px; font-size: clamp(60px, 12vw, 88px); }
+  .public-page .hero-model { right: 0; bottom: -2%; width: min(72%, 440px); height: 56%; }
+}
+@media (max-width: 560px) {
+  .public-page { background-position: 55% top; }
+  .public-page .site-header { height: 68px; }
+  .public-page .brand { font-size: 13px; }
+  .public-page .main-nav { gap: 12px; }
+  .public-page .main-nav a { font-size: 11px; }
+  .public-page .account-link { padding: 8px 10px; font-size: 11px; }
+  .public-page .hero { min-height: max(690px, calc(100svh - 68px)); padding: 44px 24px 16px; }
+  .public-page .hero h1 { font-size: clamp(58px, 15vw, 76px); }
+  .public-page .hero-model { width: 86%; height: 49%; }
+  .public-page .section { padding: 72px 22px; }
+  .public-page .direction-grid { grid-template-columns: 1fr; }
+  .public-page .direction-card { grid-template-rows: 300px auto; border-radius: 24px; }
+  .public-page .schedule-card { grid-template-columns: 72px minmax(0,1fr); }
+  .public-page .schedule-card .primary-button { grid-column: 2; justify-self: start; }
+  .public-page .menu-toggle.liquid-control { display: grid; }
+  .public-page .main-nav:not([data-open="true"]) { display: none; }
+  .public-page .main-nav[data-open="true"] { position: absolute; top: 68px; left: 12px; right: 12px; display: grid; gap: 0; padding: 8px; border: 1px solid rgba(255,255,255,.82); border-radius: 20px; background: rgba(235,245,237,.9); backdrop-filter: blur(20px); }
+  .public-page .main-nav[data-open="true"] a { padding: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .public-page .direction-card:hover { transform: none; }
+  .public-page .direction-card { transition: none; }
+}

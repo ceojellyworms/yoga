@@ -13,7 +13,7 @@ Flow Studio — multi-tenant платформа для небольших йог
 - `admin.html` и `admin.js` — вход для администратора клуба и интерфейс суперадминистратора.
 - `index.html` — отдельная форма входа; `login.js` обслуживает этот маршрут.
 - Supabase хранит студии, тренеров, занятия, заявки, профили и связь администраторов с проектами. Изоляция данных обеспечивается RLS.
-- Edge Functions: `create-project`, `manage-project`, `login-project-admin`, `send-tg-alert`, `check-tg-start`.
+- Edge Functions: `create-project`, `manage-project`, `login-project-admin`.
 - Миграции БД находятся в `supabase/migrations`; фотографии тренеров хранятся в Storage.
 - Модели 3D в `assets`: статуя Будды для первого экрана, модель йоги и танцовщицы для карточек, диорама йога-пространства для фона и секции атмосферы.
 - `vendor/liquid-glass` содержит локальный код Liquid Glass JS с лицензией MIT.

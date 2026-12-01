@@ -243,7 +243,7 @@
           </div>
           <div>
             <button class="glass-button open-project-admin" data-id="${escapeHtml(project.id)}">Открыть админку</button>
-            <button class="glass-button edit-project" data-id="${project.id}" data-name="${escapeHtml(project.name)}" data-slug="${escapeHtml(project.slug)}">Изменить</button>
+            <button class="glass-button edit-project" data-id="${project.id}" data-name="${escapeHtml(project.name)}" data-slug="${escapeHtml(project.slug)}" data-direction-mode="${escapeHtml(project.direction_mode || "both")}">Изменить</button>
             <button class="glass-button reset-project-password" data-id="${project.id}">Пароль</button>
             <div><strong>${escapeHtml(project.admin_initial_password || "Пароль изменён")}</strong></div>
           </div>
@@ -262,7 +262,7 @@
         if (!name) return;
         const slug = prompt("Адрес проекта", editButton.dataset.slug);
         if (!slug) return;
-        const directionMode = prompt("Направления: yoga, dance или both", "both");
+        const directionMode = prompt("Направления: yoga, dance или both", editButton.dataset.directionMode);
         if (!["yoga", "dance", "both"].includes(directionMode)) {
           showToast("Укажите yoga, dance или both", "error");
           return;
@@ -419,31 +419,9 @@
         <label>Текст о студии<textarea name="about_text">${escapeHtml(studio.about_text || "")}</textarea></label>
         <label><input name="trial_enabled" type="checkbox" ${studio.trial_enabled ? "checked" : ""}> Показывать пробное занятие</label>
         <label><input name="show_prices" type="checkbox" ${studio.show_prices ? "checked" : ""}> Показывать цены</label>
-        <label>Telegram Bot Token<input name="tg_bot_token" type="password" value="${escapeHtml(studio.tg_bot_token || "")}"></label>
-        <label>Telegram Chat ID<input name="tg_chat_id" value="${escapeHtml(studio.tg_chat_id || "")}"></label>
-        <p>${studio.tg_started_at ? "Telegram подключён" : "Telegram не подтверждён"}</p>
-        <button id="check-tg-start" type="button" class="glass-button">Я нажал /start в боте</button>
         <label>${isSuperadmin ? "Новый пароль администратора проекта" : "Новый пароль администратора"}<input name="new_password" type="password" minlength="8" maxlength="128" autocomplete="new-password"></label>
         <button class="primary-button" type="submit">Сохранить</button>
       </form>`;
-
-    document.querySelector("#check-tg-start").addEventListener("click", async () => {
-      const { data, error } = await supabase.functions.invoke("check-tg-start", {
-        body: { studio_id: studio.id },
-      });
-      if (error) {
-        console.error(error);
-        showToast("Не удалось проверить Telegram", "error");
-        return;
-      }
-      if (data?.verified) {
-        studio.tg_started_at = new Date().toISOString();
-        await renderSettings();
-        showToast("Telegram подключён");
-      } else {
-        showToast("Бот не получил /start от указанного Chat ID", "error");
-      }
-    });
 
     document.querySelector("#settings-form").addEventListener("submit", async (event) => {
       event.preventDefault();
@@ -455,8 +433,6 @@
         about_text: form.get("about_text") || null,
         trial_enabled: form.has("trial_enabled"),
         show_prices: form.has("show_prices"),
-        tg_bot_token: form.get("tg_bot_token") || null,
-        tg_chat_id: form.get("tg_chat_id") || null,
       };
       const newPassword = form.get("new_password");
       if (newPassword) {

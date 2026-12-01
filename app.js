@@ -29,11 +29,6 @@
     setTimeout(() => toast.remove(), 4500);
   }
 
-  function markPageReadyForGlass() {
-    window.flowStudioReady = true;
-    window.dispatchEvent(new Event("flow-studio:ready"));
-  }
-
   function renderTabs() {
     tabs.innerHTML = dayNames.map((name, index) =>
       `<button class="day-tab ${index + 1 === activeDay ? "active" : ""}" data-day="${index + 1}">${name}</button>`
@@ -42,7 +37,6 @@
 
   async function loadStudioSettings() {
     if (!supabase) {
-      markPageReadyForGlass();
       return;
     }
     const { data, error } = await supabase
@@ -53,19 +47,17 @@
     if (error) {
       console.error(error);
       showToast("Не удалось загрузить настройки студии", "error");
-      markPageReadyForGlass();
       return;
     }
     if (!data) {
       scheduleList.innerHTML = '<div class="schedule-card"><h3>Проект не найден</h3></div>';
-      markPageReadyForGlass();
       return;
     }
     studioId = data.id;
     document.title = data.name;
     document.querySelector(".brand").innerHTML = escapeHtml(data.name);
     if (data.headline) document.querySelector(".hero h1").textContent = data.headline;
-    if (data.about_text) document.querySelector(".atmosphere h2").textContent = data.about_text;
+    if (data.about_text) document.querySelector(".hero-copy > p:not(.eyebrow)").textContent = data.about_text;
     const directionMode = data.direction_mode || "both";
     document.querySelectorAll("[data-direction]").forEach((card) => {
       card.hidden = directionMode !== "both" && card.dataset.direction !== directionMode;
@@ -75,7 +67,6 @@
     const trialButton = document.querySelector("#trial-button");
     if (trialButton) trialButton.hidden = !data?.trial_enabled;
     await loadSchedule(activeDay);
-    markPageReadyForGlass();
   }
 
   async function loadSchedule(day) {
@@ -220,12 +211,6 @@
       return;
     }
 
-    try {
-      await supabase.functions.invoke("send-tg-alert", { body: payload });
-    } catch (error) {
-      console.error(error);
-    }
-
     bookingFields.hidden = true;
     bookingSuccess.hidden = false;
   });
@@ -237,7 +222,6 @@
   }, { threshold: 0.12 });
   document.querySelectorAll(".reveal").forEach((element) => observer.observe(element));
   const scrollScene = document.querySelector("#scroll-scene");
-  const atmosphereScene = document.querySelector("#atmosphere-scene");
   const motionAllowed = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const updateScrollScene = () => {
     if (!motionAllowed) return;
@@ -249,10 +233,6 @@
       scrollScene.setAttribute("orientation", orientation);
       scrollScene.orientation = orientation;
     }
-    if (atmosphereScene) {
-      atmosphereScene.setAttribute("orientation", orientation);
-      atmosphereScene.orientation = orientation;
-    }
   };
   let scrollFrame = 0;
   window.addEventListener("scroll", () => {
@@ -263,16 +243,10 @@
     });
   }, { passive: true });
   window.addEventListener("resize", updateScrollScene, { passive: true });
-  [scrollScene, atmosphereScene].forEach((scene) => scene?.addEventListener("load", updateScrollScene));
+  scrollScene?.addEventListener("load", updateScrollScene);
   updateScrollScene();
   if (motionAllowed) {
-    document.querySelectorAll("#directions model-viewer").forEach((model) => {
-      model.loading = "lazy";
-      model.addEventListener("load", () => model.play?.(), { once: true });
-    });
-  }
-  if (!motionAllowed) {
-    document.querySelectorAll("model-viewer[auto-rotate]").forEach((viewer) => viewer.removeAttribute("auto-rotate"));
+    document.querySelectorAll("#directions model-viewer").forEach((model) => { model.loading = "lazy"; });
   }
 
   renderTabs();

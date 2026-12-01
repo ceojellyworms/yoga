@@ -46,11 +46,15 @@ Deno.serve(async (request) => {
       .toLowerCase()
       .replace(/[^a-z0-9-]+/g, "-")
       .replace(/^-|-$/g, "");
-    const directionMode = ["yoga", "dance", "both"].includes(String(body.direction_mode))
-      ? String(body.direction_mode)
-      : "both";
+    const directionMode = String(body.direction_mode || "");
     if (!name || !slug) {
       return new Response(JSON.stringify({ error: "Invalid project data" }), {
+        status: 400,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+    if (!["yoga", "dance", "both"].includes(directionMode)) {
+      return new Response(JSON.stringify({ error: "Выберите направление проекта" }), {
         status: 400,
         headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
