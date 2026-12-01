@@ -49,7 +49,7 @@
       showToast("Не удалось загрузить настройки студии", "error");
       return;
     }
-    if (!data) {
+    if (!data?.id) {
       scheduleList.innerHTML = '<div class="schedule-card"><h3>Проект не найден</h3></div>';
       return;
     }
@@ -72,6 +72,10 @@
   async function loadSchedule(day) {
     if (!supabase) {
       scheduleList.innerHTML = '<div class="schedule-card"><div><h3>Подключите Supabase</h3><p>Добавьте publishable key в config.js</p></div></div>';
+      return;
+    }
+    if (!studioId) {
+      scheduleList.innerHTML = '<div class="schedule-card"><h3>Проект не найден</h3></div>';
       return;
     }
 
@@ -223,28 +227,55 @@
   document.querySelectorAll(".reveal").forEach((element) => observer.observe(element));
   const scrollScene = document.querySelector("#scroll-scene");
   const motionAllowed = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const updateScrollScene = () => {
-    if (!motionAllowed) return;
-    const maxScroll = Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
-    const progress = Math.min(Math.max(window.scrollY / maxScroll, 0), 1);
-    const rotation = (progress * 360).toFixed(1);
-    const orientation = `0deg ${rotation}deg 0deg`;
-    if (scrollScene) {
-      scrollScene.setAttribute("orientation", orientation);
-      scrollScene.orientation = orientation;
-    }
-  };
-  let scrollFrame = 0;
-  window.addEventListener("scroll", () => {
-    if (scrollFrame) return;
-    scrollFrame = requestAnimationFrame(() => {
-      scrollFrame = 0;
-      updateScrollScene();
-    });
-  }, { passive: true });
-  window.addEventListener("resize", updateScrollScene, { passive: true });
-  scrollScene?.addEventListener("load", updateScrollScene);
-  updateScrollScene();
+  if (scrollScene && motionAllowed) {
+    let targetRotation = 0;
+    let currentRotation = 0;
+    let previousFrameTime = 0;
+    let sceneFramePending = false;
+
+    const updateTargetRotation = () => {
+      const maxScroll = Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
+      const progress = Math.min(Math.max(window.scrollY / maxScroll, 0), 1);
+      targetRotation = progress * 180;
+    };
+
+    const renderScene = (time) => {
+      sceneFramePending = false;
+      const elapsed = previousFrameTime ? Math.min(time - previousFrameTime, 64) : 16;
+      previousFrameTime = time;
+      const smoothing = 1 - Math.exp(-elapsed / 150);
+      currentRotation += (targetRotation - currentRotation) * smoothing;
+
+      if (Math.abs(targetRotation - currentRotation) < 0.05) {
+        currentRotation = targetRotation;
+      }
+
+      scrollScene.orientation = `0deg ${currentRotation.toFixed(2)}deg 0deg`;
+
+      if (currentRotation !== targetRotation) {
+        sceneFramePending = true;
+        requestAnimationFrame(renderScene);
+      } else {
+        previousFrameTime = 0;
+      }
+    };
+
+    const requestSceneFrame = () => {
+      if (sceneFramePending) return;
+      sceneFramePending = true;
+      requestAnimationFrame(renderScene);
+    };
+
+    const syncSceneToScroll = () => {
+      updateTargetRotation();
+      requestSceneFrame();
+    };
+
+    window.addEventListener("scroll", syncSceneToScroll, { passive: true });
+    window.addEventListener("resize", syncSceneToScroll, { passive: true });
+    scrollScene.addEventListener("load", syncSceneToScroll);
+    syncSceneToScroll();
+  }
 
   renderTabs();
   loadStudioSettings();
