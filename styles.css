@@ -1156,17 +1156,6 @@ textarea:focus-visible {
   font-family: "DM Sans", sans-serif;
   background-color: #e9f2ec;
 }
-.public-page::before {
-  position: fixed;
-  z-index: 0;
-  inset: 0;
-  background: url("/assets/barn-poster.webp") center 38% / cover no-repeat;
-  opacity: .13;
-  filter: saturate(.68);
-  mask-image: radial-gradient(ellipse at 50% 42%, #000 18%, rgba(0,0,0,.72) 58%, transparent 100%);
-  content: "";
-  pointer-events: none;
-}
 .public-page .site-header {
   height: 76px;
   padding-inline: max(28px, calc((100vw - 1280px) / 2));
@@ -1207,6 +1196,7 @@ textarea:focus-visible {
   padding: clamp(40px, 6vw, 84px) clamp(28px, 7vw, 100px);
   background: transparent;
 }
+.public-page .hero::before { display: none; content: none; }
 .public-page .hero-copy { width: 100%; max-width: 620px; padding-block: 36px; }
 .public-page .eyebrow {
   color: #648c79;
