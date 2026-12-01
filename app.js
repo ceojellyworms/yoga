@@ -226,7 +226,22 @@
   }, { threshold: 0.12 });
   document.querySelectorAll(".reveal").forEach((element) => observer.observe(element));
   const scrollScene = document.querySelector("#scroll-scene");
-  const motionAllowed = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const motionAllowed = !motionPreference.matches;
+  const showcaseModels = document.querySelectorAll("[data-showcase-model]");
+  const setShowcaseMotion = () => {
+    showcaseModels.forEach((model) => {
+      if (motionPreference.matches) {
+        model.removeAttribute("auto-rotate");
+      } else {
+        model.setAttribute("auto-rotate", "");
+        model.setAttribute("auto-rotate-delay", "0");
+        model.setAttribute("rotation-per-second", "10deg");
+      }
+    });
+  };
+  setShowcaseMotion();
+  motionPreference.addEventListener("change", setShowcaseMotion);
   if (scrollScene && motionAllowed) {
     let targetRotation = 0;
     let currentRotation = 0;

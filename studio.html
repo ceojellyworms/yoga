@@ -8,6 +8,7 @@
     <title>Flow Studio</title>
     <link rel="preload" as="fetch" href="/assets/virtual_fantasy_yoga_barn.glb" type="model/gltf-binary" crossorigin />
     <link rel="preload" as="fetch" href="/assets/yoga_-_buddha.glb" type="model/gltf-binary" crossorigin />
+    <link rel="preload" as="fetch" href="/assets/girl_yoga.glb" type="model/gltf-binary" crossorigin />
     <link rel="preconnect" href="https://ajax.googleapis.com" crossorigin />
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -57,6 +58,7 @@
           shadow-softness="0.8"
           exposure="1.2"
           camera-orbit="0deg 68deg 105%"
+          data-showcase-model
         ></model-viewer>
       </section>
 
@@ -68,10 +70,11 @@
         <div class="direction-grid">
           <article class="direction-card reveal" data-direction="yoga">
             <model-viewer
-              src="/assets/yoga_-_buddha.glb"
+              src="/assets/girl_yoga.glb"
               alt="Йога"
               loading="lazy"
-              poster-color="#e8eee8"
+              poster="/assets/yoga-card-poster.webp"
+              data-showcase-model
               disable-zoom
               camera-orbit="0deg 68deg 105%"
               field-of-view="26deg"
@@ -96,6 +99,7 @@
               field-of-view="26deg"
               exposure="1.15"
               shadow-intensity="0.7"
+              data-showcase-model
               tone-mapping="neutral"
             ></model-viewer>
             <div class="card-copy">
