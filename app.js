@@ -245,9 +245,6 @@
   window.addEventListener("resize", updateScrollScene, { passive: true });
   scrollScene?.addEventListener("load", updateScrollScene);
   updateScrollScene();
-  if (motionAllowed) {
-    document.querySelectorAll("#directions model-viewer").forEach((model) => { model.loading = "lazy"; });
-  }
 
   renderTabs();
   loadStudioSettings();

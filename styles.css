@@ -1062,8 +1062,8 @@ textarea:focus-visible {
 .public-page .schedule-card,
 .public-page .booking-dialog,
 .public-page .atmosphere .section-heading {
-  -webkit-backdrop-filter: url(#liquid-refraction) blur(7px) saturate(165%);
-  backdrop-filter: url(#liquid-refraction) blur(7px) saturate(165%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  backdrop-filter: blur(24px) saturate(180%);
 }
 .public-page .liquid-control::before { width: 78%; height: 58%; border-top-color: rgba(255,255,255,.82); background: radial-gradient(ellipse at 50% 0%, rgba(255,255,255,.38), transparent 72%); }
 .public-page .liquid-control::after { inset: 3px 12%; border-top-color: rgba(255,255,255,.64); background: radial-gradient(100% 120% at 0 50%,rgba(255,255,255,.24),transparent 58%),radial-gradient(100% 120% at 100% 50%,rgba(255,255,255,.2),transparent 58%); }
@@ -1233,27 +1233,59 @@ textarea:focus-visible {
 .public-page .section-heading h2 { font-size: clamp(48px, 6vw, 76px); line-height: .95; }
 .public-page .direction-grid { gap: clamp(16px, 2vw, 28px); }
 .public-page .direction-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   display: grid;
   grid-template-rows: minmax(280px, 350px) auto;
   border: 1px solid rgba(255,255,255,.76);
   border-radius: 30px;
-  background: rgba(232,244,237,.38);
-  box-shadow: 0 24px 70px rgba(36,68,51,.1), inset 0 1px 0 rgba(255,255,255,.9);
-  -webkit-backdrop-filter: blur(24px) saturate(155%);
-  backdrop-filter: blur(24px) saturate(155%);
+  background: linear-gradient(138deg, rgba(247,255,251,.44), rgba(208,234,225,.3) 50%, rgba(225,229,248,.28));
+  box-shadow: 0 28px 76px rgba(37,71,55,.15), inset 0 1px 0 rgba(255,255,255,.98), inset 0 0 0 1px rgba(255,255,255,.2);
+  -webkit-backdrop-filter: blur(28px) saturate(185%);
+  backdrop-filter: blur(28px) saturate(185%);
   transition: transform .3s ease, box-shadow .3s ease;
 }
-.public-page .direction-card:hover { transform: translateY(-4px); box-shadow: 0 30px 76px rgba(36,68,51,.14), inset 0 1px 0 #fff; }
+.public-page .direction-card::before,
+.public-page .direction-card::after {
+  position: absolute;
+  z-index: 0;
+  inset: 0 0 auto;
+  height: 66%;
+  border-radius: inherit;
+  content: "";
+  pointer-events: none;
+}
+.public-page .direction-card::before {
+  background:
+    radial-gradient(ellipse at 18% 18%, rgba(255,255,255,.56), transparent 36%),
+    radial-gradient(ellipse at 82% 25%, rgba(238,205,157,.28), transparent 34%),
+    radial-gradient(ellipse at 58% 100%, rgba(151,192,226,.24), transparent 46%),
+    linear-gradient(135deg, rgba(203,238,222,.24), rgba(222,218,246,.2));
+  opacity: .9;
+}
+.public-page .direction-card::after {
+  height: 100%;
+  background: linear-gradient(118deg, transparent 20%, rgba(255,255,255,.22) 37%, transparent 52%);
+  opacity: .8;
+}
+.public-page .direction-card:hover { transform: translateY(-4px); box-shadow: 0 34px 82px rgba(36,68,51,.18), inset 0 1px 0 #fff; }
 .public-page .direction-card model-viewer {
+  position: relative;
+  z-index: 1;
   height: 100%;
   min-height: 0;
   background: transparent;
   --poster-color: transparent;
 }
 .public-page .card-copy {
+  position: relative;
+  z-index: 1;
   padding: 22px 26px 26px;
   border-top: 1px solid rgba(255,255,255,.68);
-  background: rgba(246,250,246,.54);
+  background: linear-gradient(112deg, rgba(247,252,248,.68), rgba(228,242,234,.5) 55%, rgba(239,235,248,.48));
+  -webkit-backdrop-filter: blur(22px) saturate(175%);
+  backdrop-filter: blur(22px) saturate(175%);
 }
 .public-page .card-copy h3 { margin: 0 0 4px; font-size: 36px; }
 .public-page .card-copy p { min-height: 0; margin: 4px 0 18px; color: var(--muted); line-height: 1.55; }
