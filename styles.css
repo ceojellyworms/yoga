@@ -1155,10 +1155,17 @@ textarea:focus-visible {
   color: var(--ink);
   font-family: "DM Sans", sans-serif;
   background-color: #e9f2ec;
-  background-image: linear-gradient(180deg, rgba(226,241,233,.62), rgba(235,243,235,.82) 48%, rgba(234,242,235,.94)), url("/assets/barn-poster.webp");
-  background-position: center top;
-  background-size: cover;
-  background-attachment: fixed;
+}
+.public-page::before {
+  position: fixed;
+  z-index: 0;
+  inset: 0;
+  background: url("/assets/barn-poster.webp") center 38% / cover no-repeat;
+  opacity: .13;
+  filter: saturate(.68);
+  mask-image: radial-gradient(ellipse at 50% 42%, #000 18%, rgba(0,0,0,.72) 58%, transparent 100%);
+  content: "";
+  pointer-events: none;
 }
 .public-page .site-header {
   height: 76px;
@@ -1171,17 +1178,27 @@ textarea:focus-visible {
 .public-page .brand { font-size: 15px; letter-spacing: .08em; }
 .public-page .brand span { color: #5a9079; }
 .public-page .main-nav { gap: clamp(20px, 3vw, 42px); }
+.public-page .main-nav {
+  padding: 8px 12px;
+  border: 1px solid rgba(255,255,255,.74);
+  border-radius: 999px;
+  background: rgba(255,255,255,.18);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.82), 0 8px 24px rgba(34,65,48,.08);
+  -webkit-backdrop-filter: blur(24px) saturate(175%);
+  backdrop-filter: blur(24px) saturate(175%);
+}
 .public-page .main-nav a,
 .public-page .account-link { color: #34574c; font-size: 13px; }
 .public-page .main-nav a { transition: color .2s ease; }
 .public-page .main-nav a:hover { color: #739c83; }
 .public-page .page-scene {
   z-index: 0;
-  opacity: .22;
+  opacity: .14;
   filter: saturate(.72) brightness(1.12);
   mix-blend-mode: multiply;
 }
 .public-page main { position: relative; z-index: 1; }
+.public-page .site-header { z-index: 2; }
 .public-page .hero {
   min-height: min(790px, calc(100svh - 76px));
   width: min(100%, 1440px);
@@ -1190,7 +1207,7 @@ textarea:focus-visible {
   padding: clamp(40px, 6vw, 84px) clamp(28px, 7vw, 100px);
   background: transparent;
 }
-.public-page .hero-copy { max-width: 580px; padding-block: 36px; }
+.public-page .hero-copy { width: 100%; max-width: 620px; padding-block: 36px; }
 .public-page .eyebrow {
   color: #648c79;
   font-size: 12px;
@@ -1205,7 +1222,7 @@ textarea:focus-visible {
   font-weight: 500;
   letter-spacing: -.025em;
 }
-.public-page .hero h1 { max-width: 620px; font-size: clamp(64px, 7.3vw, 104px); line-height: .9; }
+.public-page .hero h1 { max-width: 620px; font-size: clamp(58px, 5vw, 76px); line-height: .94; }
 .public-page .hero-copy > p:not(.eyebrow) {
   max-width: 420px;
   color: #4f6961;
@@ -1260,6 +1277,28 @@ textarea:focus-visible {
   -webkit-backdrop-filter: blur(22px) saturate(165%);
   backdrop-filter: blur(22px) saturate(165%);
 }
+.public-page .primary-button.liquid-control {
+  min-height: 54px;
+  padding-inline: 25px;
+  border: 1px solid rgba(255,255,255,.84);
+  color: #244b3a;
+  background: linear-gradient(145deg, rgba(255,255,255,.54), rgba(151,192,165,.48));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.98), inset 0 -1px 0 rgba(59,100,72,.14), 0 12px 30px rgba(37,76,53,.13);
+  font-family: "DM Sans", sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0;
+  -webkit-backdrop-filter: blur(28px) saturate(190%);
+  backdrop-filter: blur(28px) saturate(190%);
+}
+.public-page .primary-button.liquid-control::before {
+  height: 58%;
+  background: linear-gradient(180deg, rgba(255,255,255,.34), transparent);
+}
+.public-page .primary-button.liquid-control:hover {
+  background: linear-gradient(145deg, rgba(255,255,255,.7), rgba(151,192,165,.58));
+  box-shadow: inset 0 1px 0 #fff, inset 0 -1px 0 rgba(59,100,72,.14), 0 14px 34px rgba(37,76,53,.18);
+}
 .public-page .liquid-control::before {
   z-index: 0;
   top: 1px;
@@ -1272,10 +1311,7 @@ textarea:focus-visible {
 }
 .public-page .liquid-control::after { display: none; }
 .public-page .primary-button.liquid-control {
-  color: #fff;
-  border-color: rgba(255,255,255,.62);
-  background: linear-gradient(135deg, #5c9078, #739d84);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.46), 0 12px 26px rgba(59,103,78,.2);
+  color: #244b3a;
 }
 .public-page .day-tabs { gap: 8px; }
 .public-page .day-tab { color: #34574c; }
@@ -1302,6 +1338,7 @@ html.glass-fallback .public-page .direction-card,
 html.glass-fallback .public-page .schedule-card { background-color: rgba(239,247,241,.94); }
 @media (max-width: 760px) {
   .public-page .site-header { padding-inline: 20px; }
+  .public-page .main-nav { gap: 12px; padding: 6px 9px; }
   .public-page .main-nav { gap: 16px; }
   .public-page .main-nav a { font-size: 12px; }
   .public-page .hero { min-height: max(680px, calc(100svh - 76px)); grid-template-columns: 1fr; align-items: start; padding: 58px 28px 20px; }
@@ -1313,7 +1350,7 @@ html.glass-fallback .public-page .schedule-card { background-color: rgba(239,247
   .public-page { background-position: 55% top; }
   .public-page .site-header { height: 68px; }
   .public-page .brand { font-size: 13px; }
-  .public-page .main-nav { gap: 12px; }
+  .public-page .main-nav { gap: 12px; padding: 0; border: 0; background: transparent; box-shadow: none; backdrop-filter: none; }
   .public-page .main-nav a { font-size: 11px; }
   .public-page .account-link { padding: 8px 10px; font-size: 11px; }
   .public-page .hero { min-height: max(690px, calc(100svh - 68px)); padding: 44px 24px 16px; }
